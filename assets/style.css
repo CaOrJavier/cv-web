@@ -83,6 +83,8 @@ nav { margin-left: auto; }
 
 /* ---------- Buttons ---------- */
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta--links { margin-top: 10px; gap: 8px; }
+.cta--links .btn { height: 40px; padding: 0 18px; font-size: 14px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px;
   border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink);
