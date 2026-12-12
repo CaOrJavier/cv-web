@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página privada para Univrse: solo se entra con el enlace. No enlazar desde ninguna otra página. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- Solo se envía el dominio, nunca la ruta de esta página. YouTube necesita el referer para reproducir. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Javier Casado Ortega · Unity VR Developer</title>
+<meta name="description" content="Unity VR Developer · Multi-user XR · Project Lead. 7+ años en XR, 50+ proyectos entregados, multiusuario con Photon, Netcode y Mirror.">
+<!-- Vista previa al pegar el enlace en email, LinkedIn o WhatsApp -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Javier Casado Ortega · Unity VR Developer">
+<meta property="og:description" content="Multi-user XR · Project Lead. 7+ años en XR, 50+ proyectos, hasta 80+ usuarios concurrentes.">
+<meta property="og:image" content="https://i.ytimg.com/vi/CBCRU3FyZQU/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .u { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad); }
+  .u-hero { padding: clamp(56px, 9vw, 100px) 0 clamp(40px, 6vw, 64px); }
+  .u-hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 80px); line-height: 1; letter-spacing: -.03em; margin: 0 0 12px; }
+  .u-role { font-family: var(--display); font-weight: 600; font-size: clamp(17px, 2.2vw, 22px); color: var(--orange-ink); margin: 0 0 18px; }
+  .u-claim { font-size: clamp(17px, 2vw, 20px); line-height: 1.55; max-width: 720px; color: var(--ink-2); margin: 0 0 26px; }
+  .u-claim b { color: var(--ink); }
+  .u h2 { font-family: var(--display); font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 8px; }
+  .u-intro { color: var(--muted); margin: 0 0 24px; max-width: 680px; line-height: 1.5; }
+  .u-sec { padding: clamp(40px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
+  .u-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .u-jump a { display: inline-block; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; text-decoration: none; }
+  .u-jump a:hover { border-color: var(--ink); }
+
+  .u-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  @media (max-width: 760px) { .u-grid { grid-template-columns: 1fr; } }
+  .u-card h3 { font-family: var(--display); font-size: 22px; margin: 14px 0 4px; }
+  .u-tags { font-size: 13px; font-weight: 600; color: var(--lilac-ink); margin: 0 0 8px; }
+  .u-card p { color: var(--ink-2); line-height: 1.55; margin: 0 0 8px; }
+  .u-card a { font-weight: 600; color: var(--ink); margin-right: 14px; }
+
+  /* Vídeo: se ve la miniatura y el reproductor solo se carga al pulsar (página mucho más rápida) */
+  .u-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--ink); border: 0; padding: 0; cursor: pointer; }
+  .u-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+  .u-video:hover img { transform: scale(1.03); }
+  .u-video::after { content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+    background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 28px no-repeat;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s var(--ease); }
+  .u-video:hover::after { transform: scale(1.08); }
+  .u-video:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+  .u-video.on::after { display: none; }
+  .u-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .u-reel { margin-top: clamp(32px, 5vw, 48px); }
+  .u-reel .u-tags { margin-top: 10px; }
+  .u-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+  .u-shots img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; }
+
+  .u-list { margin: 0; padding: 0; list-style: none; }
+  .u-list li { padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.5; color: var(--ink-2); }
+  .u-list b { color: var(--ink); }
+  .u-list a { font-weight: 600; color: var(--ink); }
+  .u-foot { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="u">
+
+  <section class="u-hero">
+    <h1>Javier Casado Ortega</h1>
+    <p class="u-role">Unity VR Developer · Multi-user XR · Project Lead</p>
+    <p class="u-claim"><b>7+ años en XR</b> y <b>50+ proyectos entregados</b>. Multiusuario con Photon, Netcode y Mirror, con hasta <b>80+ usuarios concurrentes</b> en red local. Llevo los proyectos de principio a fin.</p>
+    <div class="cta">
+      <a class="btn btn--ink" href="CV_Javier_Casado_Ortega_ES.pdf" download>Descargar CV</a>
+      <a class="btn" href="mailto:ortegacasadojavier@gmail.com">Escríbeme</a>
+      <a class="btn" href="https://github.com/CaOrJavier" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="u-reel">
+      <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/qfZR2evhWt8" aria-label="Reproducir el reel de experiencias XR"><img src="https://i.ytimg.com/vi/qfZR2evhWt8/maxresdefault.jpg" alt=""></button>
+      <p class="u-tags">Reel de experiencias XR · VR, realidad mixta y realidad aumentada · 2 min</p>
+    </div>
+    <ul class="u-jump">
+      <li><a href="#mr">Realidad mixta multiusuario</a></li>
+      <li><a href="#vr">VR multijugador</a></li>
+      <li><a href="#ar">AR y directo</a></li>
+      <li><a href="#mas">Más proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </section>
+
+  <section class="u-sec" id="mr">
+    <h2>Realidad mixta multiusuario</h2>
+    <p class="u-intro">Varias personas viendo lo mismo en el mismo sitio, en Meta Quest y sin PC.</p>
+    <div class="u-grid">
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/CBCRU3FyZQU" aria-label="Reproducir vídeo de The Virtual Layer"><img src="https://i.ytimg.com/vi/CBCRU3FyZQU/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>The Virtual Layer</h3>
+        <p class="u-tags">Quest 3 y Pro · Realidad mixta · Multiusuario</p>
+        <p>App de realidad mixta para ver, configurar y validar productos 3D en espacios reales: catálogos completos, anclaje preciso y varios usuarios sincronizados. Presentada en ISE 2026.</p>
+        <a href="https://produktia.tv/solutions/the-virtual-layer/" target="_blank" rel="noopener">Ver proyecto →</a>
+        <a href="https://www.youtube.com/watch?v=1XGpon2w4MU" target="_blank" rel="noopener">En ISE 2026 →</a>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/tTCJZGhlJJ4" aria-label="Reproducir vídeo de Twin Layer"><img src="https://i.ytimg.com/vi/tTCJZGhlJJ4/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>Twin Layer · Palinox</h3>
+        <p class="u-tags">Quest 3 · Realidad mixta · 4 usuarios</p>
+        <p>Maquinaria industrial a escala 1:1 para 4 usuarios a la vez, con sincronización espacial y sin PC. Usado en Seafood Expo Global 2026.</p>
+        <a href="https://produktia.tv/solutions/twin-layer/" target="_blank" rel="noopener">Twin Layer →</a>
+        <a href="https://produktia.tv/proyecto/aplicacion-de-realidad-mixta-palinox/" target="_blank" rel="noopener">Caso Palinox →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="u-sec" id="vr">
+    <h2>VR multijugador · Ayto. de Santa Coloma</h2>
+    <p class="u-intro">Juegos cooperativos en red con Photon: conectar a los usuarios, sincronizar la partida y que no se rompa con gente entrando y saliendo.</p>
+    <div class="u-grid">
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/kscwGfIQXNE" aria-label="Reproducir vídeo de Matriu"><img src="https://i.ytimg.com/vi/kscwGfIQXNE/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>Matriu</h3>
+        <p class="u-tags">VR · Photon · Hasta 4 usuarios</p>
+        <p>Tres pruebas de cooperación, comunicación y resolución de problemas en equipo.</p>
+        <a href="https://produktia.tv/proyecto/realidad-virtual-mirari-test-vr/" target="_blank" rel="noopener">Ver proyecto →</a>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/em0Y2TLg63U" aria-label="Reproducir vídeo de Space Lab"><img src="https://i.ytimg.com/vi/em0Y2TLg63U/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>Space Lab</h3>
+        <p class="u-tags">VR · Photon · Cooperativo</p>
+        <p>Misión espacial en VR para el PompeuLAB de Santa Coloma de Gramenet.</p>
+        <a href="https://produktia.tv/proyecto/space-lab-proyecto-de-realidad-virtual-interactiva/" target="_blank" rel="noopener">Ver proyecto →</a>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/dRqP3RoSV_0" aria-label="Reproducir vídeo de Per un Grapat de Bitcoins"><img src="https://i.ytimg.com/vi/dRqP3RoSV_0/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>Per un Grapat de Bitcoins</h3>
+        <p class="u-tags">VR · Photon · Cooperativo</p>
+        <p>Escape room VR cooperativo sobre privacidad digital.</p>
+        <a href="https://produktia.tv/proyecto/realidad-virtual-per-un-grapat-de-bitcoins/" target="_blank" rel="noopener">Ver proyecto →</a>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/RcC_8GEjm5M" aria-label="Reproducir vídeo de PompeuLab"><img src="https://i.ytimg.com/vi/RcC_8GEjm5M/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>PompeuLab</h3>
+        <p class="u-tags">VR · Eventos ciudadanos</p>
+        <p>Juego VR narrativo para eventos ciudadanos del Ayuntamiento.</p>
+        <a href="https://produktia.tv/proyecto/realidad-virtual-pompeulab/" target="_blank" rel="noopener">Ver proyecto →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="u-sec" id="ar">
+    <h2>AR y directo · 3Cat</h2>
+    <p class="u-intro">Realidad aumentada para televisión y para el público, en directo y en el móvil.</p>
+    <div class="u-grid">
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/w_wzdjGuWYA" aria-label="Reproducir la realización de 3Cat de Cants de la dona d'aigua"><img src="https://i.ytimg.com/vi/w_wzdjGuWYA/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>3Cat y La Fura dels Baus</h3>
+        <p class="u-tags">AR en directo · ISE 2024 · Fira de Barcelona</p>
+        <p>Realidad aumentada en directo para «Cants de la dona d'aigua». En directo no hay segunda toma, y aguantó con público real.</p>
+        <a href="https://produktia.tv/proyecto/ise24-inaguracion-stand-3cat/" target="_blank" rel="noopener">Ver proyecto →</a>
+        <a href="https://www.youtube.com/watch?v=X3zlVfGyIHM" target="_blank" rel="noopener">Inauguración →</a>
+        <a href="https://www.panoramaaudiovisual.com/2024/01/31/3-cat-realidad-mixta-ise-2024/" target="_blank" rel="noopener">Artículo →</a>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.3cat.cat/3cat/video/6415201/embed/" aria-label="Reproducir vídeo de 3Cat sobre el eclipse en realidad aumentada"><img src="https://img.3cat.cat/multimedia/jpg/5/5/1784025905655_640.jpg" alt="" loading="lazy"></button>
+        <h3>3Cat · Eclipse solar 2026</h3>
+        <p class="u-tags">Realidad aumentada · iOS, Android y Meta Quest</p>
+        <p>Experiencia inmersiva sobre el eclipse total del 12 de agosto de 2026, con Tomàs Molina y Gemma Puig. Funciona en el navegador del móvil y en Meta Quest.</p>
+        <div class="u-shots">
+          <img src="https://statics.3cat.cat/recursos/3catinfo/img/eclipsi/eclipsi-ra-1.jpeg" alt="La Tierra y el Sol en realidad aumentada dentro de un salón" loading="lazy">
+          <img src="https://statics.3cat.cat/recursos/3catinfo/img/eclipsi/eclipsi-ra-2.jpeg" alt="Detalle de la Tierra en realidad aumentada" loading="lazy">
+          <img src="https://statics.3cat.cat/recursos/3catinfo/img/eclipsi/eclipsi-ra-3.jpeg" alt="Tomàs Molina en realidad aumentada" loading="lazy">
+        </div>
+        <a href="https://www.3cat.cat/3catinfo/estatiques/eclipsi-solar-2026/eclipsi-ra/" target="_blank" rel="noopener">Probar la experiencia →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="u-sec" id="mas">
+    <h2>Más proyectos</h2>
+    <div class="u-grid">
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/xbE7h1zAsHM" aria-label="Reproducir vídeo de CreaPDK"><img src="https://i.ytimg.com/vi/xbE7h1zAsHM/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>CreaPDK · Fundación Rafael del Pino</h3>
+        <p class="u-tags">3D interactivo · 500 participantes · Datos en directo</p>
+        <p>Experiencia 3D para 500 docentes. Cada respuesta se guardaba en una base de datos y generaba una forma única que evolucionaba con las respuestas de todos.</p>
+      </article>
+      <article class="u-card">
+        <button class="u-video" type="button" data-src="https://www.youtube-nocookie.com/embed/IDLqHozE20w" aria-label="Reproducir vídeo de Produktia Remote VR"><img src="https://i.ytimg.com/vi/IDLqHozE20w/hqdefault.jpg" alt="" loading="lazy"></button>
+        <h3>Produktia Remote VR</h3>
+        <p class="u-tags">Android · VR · Presentaciones a distancia · 2020</p>
+        <p>App para hacer presentaciones a distancia e interactuar con el público en VR. Se publicó en Google Play.</p>
+      </article>
+    </div>
+    <ul class="u-list" style="margin-top: 32px">
+      <li><b>Johnson & Johnson</b> · Dispositivos quirúrgicos en VR para congresos médicos. <a href="https://produktia.tv/proyecto/realidad-virtual-para-ethicon-johnson-johnson/" target="_blank" rel="noopener">Ver →</a></li>
+      <li><b>Mediclinics</b> · App de producto para móvil y Quest 2 con modo comercial. <a href="https://produktia.tv/proyecto/realidad-virtual-mediclinics-all-in-one/" target="_blank" rel="noopener">Ver →</a></li>
+    </ul>
+  </section>
+
+  <section class="u-sec">
+    <h2>Experiencia y skills</h2>
+    <ul class="u-list">
+      <li><b>Produktia, Barcelona · desde 2019.</b> Desarrollador VR/AR liderando proyectos de principio a fin, del encargo a la entrega.</li>
+      <li><b>Skills:</b> Unity, C#, OpenXR, Photon, Netcode, Mirror, Meta Quest, Blender, shaders URP.</li>
+    </ul>
+  </section>
+
+  <section class="u-sec" id="contacto">
+    <h2>Contacto</h2>
+    <div class="cta" style="margin-top: 16px">
+      <a class="btn btn--orange" href="mailto:ortegacasadojavier@gmail.com">ortegacasadojavier@gmail.com</a>
+      <a class="btn" href="https://caorjavier.github.io/cv-web" target="_blank" rel="noopener">Web</a>
+      <a class="btn" href="https://produktia.tv/proyectos" target="_blank" rel="noopener">Portfolio</a>
+      <a class="btn" href="https://github.com/CaOrJavier" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/javier-casado-ortega" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="CV_Javier_Casado_Ortega_ES.pdf" download>CV en PDF</a>
+    </div>
+  </section>
+
+  <p class="u-foot">© 2026 Javier Casado Ortega · Barcelona</p>
+</main>
+<script>
+  // Al pulsar una miniatura se cambia por el reproductor real, ya en marcha
+  document.querySelectorAll(".u-video[data-src]").forEach((b) => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = b.dataset.src + (b.dataset.src.includes("youtube") ? "?autoplay=1&rel=0" : "");
+    f.title = b.getAttribute("aria-label").replace(/^Reproducir /, "");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    if (!b.dataset.src.includes("youtube")) f.scrolling = "no";
+    const box = document.createElement("div");
+    box.className = "u-video on";
+    box.appendChild(f);
+    b.replaceWith(box);
+    f.focus();
+  }));
+</script>
+</body>
+</html>
