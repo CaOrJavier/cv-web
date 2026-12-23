@@ -20,6 +20,22 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Videos: swap the thumbnail for the player on click ---------- */
+  $$("a[data-video]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab as usual
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+    f.title = a.getAttribute("aria-label");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    const box = document.createElement("div");
+    box.className = "vid";
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  }));
+
   if (!root.classList.contains("anim")) return; // no GSAP or reduced motion: static page
 
   /* ---------- Smooth scroll ---------- */
@@ -55,14 +71,12 @@
     .fromTo(".hero [data-intro]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 1 }, 0.35)
     .from(".disc", { scale: 0, duration: 1.4 }, 0.1)
     .from(".ring", { scale: 0.6, opacity: 0, duration: 1.6 }, 0.2)
-    .from(".cube", { scale: 0, rotationZ: -90, duration: 1.6 }, 0.4)
     .from(".scroll-hint", { opacity: 0, y: 10, duration: 0.8 }, 1);
 
   /* ---------- Hero scroll-out (scrubbed, reverses on the way up) ---------- */
   const heroOut = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
   gsap.to(".hero-copy", { yPercent: -22, opacity: 0, ease: "none", scrollTrigger: heroOut });
   gsap.to(".stage", { yPercent: 28, scale: 0.85, ease: "none", scrollTrigger: heroOut });
-  gsap.to(".cube", { rotationX: 160, rotationZ: 45, ease: "none", scrollTrigger: heroOut });
   gsap.to(".disc", { scale: 1.18, ease: "none", scrollTrigger: heroOut });
   gsap.to(".scroll-hint", { opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "15% top", scrub: true } });
 
